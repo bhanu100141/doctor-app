@@ -2,6 +2,7 @@ import { Stethoscope, HeartPulse, Brain, Bone, Syringe, Microscope } from 'lucid
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 
 type Service = {
   id: number;
@@ -49,8 +50,12 @@ const services: Service[] = [
   },
 ];
 
-export function Services() {
+const Services = () => {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -102,6 +107,6 @@ export function Services() {
       </div>
     </div>
   );
-}
+};
 
 export default Services;

@@ -5,6 +5,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import { useEffect } from 'react';
 
 type ContactFormData = {
   name: string;
@@ -63,6 +64,10 @@ const ContactInfo = () => (
 
 export function ContactUs() {
   const { register, handleSubmit, formState: { errors }, reset } = useForm<ContactFormData>();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const onSubmit = (data: ContactFormData) => {
     // Simulate form submission
